@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FurGood — Zero-Server-Cost ML Digital Fundraising Engine for PetFinder.my</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">FG</div>
+        <div>
+          <h1>FurGood · PetFinder.my AI Fur Good</h1>
+          <p>Client-Side Browser GBM Triage · CSR SponsorMatch · PawPass Owner Coach ($0.056 / 1,000 MAU)</p>
+        </div>
+      </div>
+      <div class="ledger-pills">
+        <div class="stat-pill">Net Shelter Funds: <strong id="hdrRaised">RM 0.00</strong></div>
+        <div class="stat-pill">CSR Pool Remaining: <strong id="hdrPool">RM 500.00</strong></div>
+        <div class="stat-pill">Bots Blocked: <strong id="hdrBlocked">0</strong></div>
+        <div class="stat-pill">Inference Latency: <strong id="hdrLatency">-- ms</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div>
+        <h2>Turning Passive Pet-Lover Visits into Verifiable Micro-Care, CSR Matches &amp; Zero-Overhead Shelter Funding</h2>
+        <p>Backed by 5-Fold <code>StratifiedGroupKFold</code> ML models trained on 14,993 PetFinder.my rescue profiles &amp; 9,912 Pawpularity records — running 100% in your browser with zero paid API calls and zero live PetFinder.my scraping.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="tag emerald">ROC-AUC 0.6902 (Group-CV)</span>
+        <span class="tag">SponsorShield AUC 0.9922</span>
+        <span class="tag amber">$0.056 / 1,000 MAU Tech Cost</span>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="triage">1. Micro-Care Rescue Triage</button>
+      <button class="tab-btn" data-tab="sponsormatch">2. CSR SponsorMatch &amp; Bot Guard</button>
+      <button class="tab-btn" data-tab="pawpass">3. PawPass Owner Photo &amp; Vet Tool</button>
+      <button class="tab-btn" data-tab="economics">4. Unit Economics, Widget &amp; Validation</button>
+    </nav>
+
+    <!-- TAB 1: MICRO-CARE RESCUE TRIAGE -->
+    <section class="tab-panel active" id="tab-triage">
+      <div class="two-col">
+        <div class="card non-widget">
+          <h3>Synthetic Shelter Profiles &amp; Fresh Pet Input Tester</h3>
+          <p class="subtext">Select a synthetic Malaysian rescue profile or modify any attribute/description to run live client-side GBM inference on fresh inputs.</p>
+          <div class="pet-grid" id="petPresets"></div>
+
+          <div class="form-grid">
+            <label>Pet Name
+              <input type="text" id="inName" value="Kopi" />
+            </label>
+            <label>Species
+              <select id="inType">
+                <option value="1">Dog (Anjing)</option>
+                <option value="2">Cat (Kucing)</option>
+              </select>
+            </label>
+            <label>Age (Months)
+              <input type="number" id="inAge" min="0" max="240" value="14" />
+            </label>
+            <label>Breed Profile
+              <select id="inBreed">
+                <option value="mixed">Mixed / Kampung Breed</option>
+                <option value="two">Two-Breed Cross</option>
+                <option value="pure">Purebred</option>
+              </select>
+            </label>
+            <label>Gender
+              <select id="inGender">
+                <option value="1">Male</option>
+                <option value="2">Female</option>
+                <option value="3">Mixed Litter</option>
+              </select>
+            </label>
+            <label>Maturity Size
+              <select id="inSize">
+                <option value="1">Small</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Large</option>
+              </select>
+            </label>
+            <label>Fur Length
+              <select id="inFur">
+                <option value="1">Short</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Long</option>
+              </select>
+            </label>
+            <label>Vaccinated
+              <select id="inVacc">
+                <option value="2" selected>No (Needs Vaccine)</option>
+                <option value="1">Yes</option>
+                <option value="3">Not Sure</option>
+              </select>
+            </label>
+            <label>Dewormed
+              <select id="inDeworm">
+                <option value="2">No (Needs Deworming)</option>
+                <option value="1" selected>Yes</option>
+                <option value="3">Not Sure</option>
+              </select>
+            </label>
+            <label>Sterilized
+              <select id="inSteril">
+                <option value="2" selected>No (Needs Spay/Neuter)</option>
+                <option value="1">Yes</option>
+                <option value="3">Not Sure</option>
+              </select>
+            </label>
+            <label>Health Status
+              <select id="inHealth">
+                <option value="1" selected>Healthy</option>
+                <option value="2">Minor Injury / Recovering</option>
+                <option value="3">Serious Medical Need</option>
+              </select>
+            </label>
+            <label>Litter Quantity
+              <input type="number" id="inQty" min="1" max="15" value="1" />
+            </label>
+            <label>Adoption Fee (RM)
+              <input type="number" id="inFee" min="0" max="3000" value="0" />
+            </label>
+            <label>Location
+              <select id="inState">
+                <option value="kl_sel" selected>Selangor / Kuala Lumpur</option>
+                <option value="other">Pulau Pinang / Johor / Perak / Other</option>
+              </select>
+            </label>
+            <label>Uploaded Photos
+              <input type="number" id="inPhotos" min="0" max="30" value="1" />
+            </label>
+            <label>Walkthrough Video
+              <select id="inVideo">
+                <option value="0" selected>None (0)</option>
+                <option value="1">Yes (1+ video)</option>
+              </select>
+            </label>
+          </div>
+          <label>Rescue Story / Listing Description (English or Bahasa Malaysia)
+            <textarea id="inDesc">Rescued stray kampung dog found near Klang shelter. Gentle and friendly with people, urgently needs core vaccination and neuter sponsorship before foster placement.</textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 id="outPetTitle">FurGood Smart Care Card — Kopi</h3>
+            <span class="tag emerald" id="outUrgencyBadge">High Care Priority</span>
+          </div>
+          <p class="subtext">Replaces generic "Donate Now" buttons with ML-quantified care duration &amp; concrete micro-milestones.</p>
+
+          <div class="risk-banner">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span>Prolonged Shelter Stay Risk (&gt;30 Days)</span>
+              <strong id="outProbText">--%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="outProbBar" style="width:50%"></div></div>
+            <div class="risk-metrics">
+              <div class="metric-box">
+                <div class="m-val" id="outProbMetric">--%</div>
+                <div class="m-lbl">P(AdoptionSpeed &ge; 3)</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-val" id="outDaysMetric">-- d</div>
+                <div class="m-lbl">Expected Shelter Days</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-val" id="outGapMetric">RM --</div>
+                <div class="m-lbl">Est. Care Budget Need</div>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin:0 0 4px;font-size:14px;">Prioritized Micro-Care Sponsorship Tickets</h4>
+          <p class="subtext" style="margin-bottom:8px;">Auto-ranked from unmet medical flags &amp; predicted shelter duration (age-confounding controlled).</p>
+          <div class="tickets" id="careTickets"></div>
+
+          <div class="checkout-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <strong style="font-size:13.5px;">Sandbox Payout Hook (No Real Charge)</strong>
+              <span class="tag" id="selectedTicketTag">Selected: RM 55 Core Vaccine</span>
+            </div>
+            <div class="form-grid">
+              <label>Payment Rail (Malaysia)
+                <select id="payRail">
+                  <option value="duitnow">DuitNow Nonprofit QR (0.0% Fee)</option>
+                  <option value="fpx">FPX Online Banking (RM 0.50 Flat)</option>
+                  <option value="stripe">Card / Stripe Connect (2.2% + RM 1.00)</option>
+                </select>
+              </label>
+              <label>Recipient Settlement Account
+                <select id="payRecipient">
+                  <option value="SPCA Selangor Verified Escrow">SPCA Selangor Verified Escrow</option>
+                  <option value="PAWS Petaling Jaya Shelter">PAWS Petaling Jaya Shelter</option>
+                  <option value="Penang Independent Rescuer Pool">Penang Independent Rescuer Pool</option>
+                </select>
+              </label>
+              <label>Amount (RM)
+                <input type="number" id="payAmount" min="5" max="2000" value="55" />
+              </label>
+            </div>
+            <button class="btn" id="btnDonate" style="width:100%;">Simulate Sandbox Donation &amp; Mint Signed Receipt</button>
+          </div>
+
+          <h4 style="margin:14px 0 4px;font-size:13.5px;">ML Listing Uplift Recommendations for Rescuer</h4>
+          <ul class="coach-list" id="rescuerTips"></ul>
+        </div>
+      </div>
+
+      <div class="card non-widget" style="margin-top:18px;">
+        <h3>Live Sandbox Settlement Ledger (WebCrypto SHA-256 Audited)</h3>
+        <p class="subtext">Demonstrates transparent split-routing from donors, CSR sponsors, and PawPass users to PetFinder.my shelters &amp; rescuers.</p>
+        <div class="receipt-log" id="ledgerLog">Awaiting first sandbox micro-sponsorship, CSR match, or PawPass unlock...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CSR SPONSORMATCH & BOT GUARD -->
+    <section class="tab-panel" id="tab-sponsormatch">
+      <div class="two-col">
+        <div class="card">
+          <h3>Community Engagement CSR Unlock (Zero Cash Needed from Visitor)</h3>
+          <p class="subtext">Everyday pet lovers unlock RM 2.00 corporate CSR micro-grants for high-urgency (&gt;30d risk) shelter pets by completing a 20-second pet-care check &amp; rescue spotlight share.</p>
+
+          <div class="risk-banner">
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Active CSR Sponsor Pool: Malaysian Vet &amp; Kibble Alliance (Hard Cap: RM 500/day)</div>
+            <label style="margin-bottom:10px;">Quick Welfare Question: Why do adult vaccinated rescue pets appear to have slower raw adoption rates in unstratified shelter logs?
+              <select id="quizAnswer">
+                <option value="1">Observational age confounding: vaccinated rescues are older on average than 2-month puppies/kittens</option>
+                <option value="0.33">Vaccination reduces adoption appeal</option>
+                <option value="0.67">Adopters prefer high adoption fees</option>
+              </select>
+            </label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn" id="btnVerifyHuman">Verify Human Session (PoW + ML) &amp; Unlock RM 2.00 CSR Match</button>
+            </div>
+          </div>
+
+          <h4>Adversarial Bot &amp; Abuse Stress-Test Simulator</h4>
+          <p class="subtext">Test how the 60-tree browser <code>SponsorShield</code> GBM (`ROC-AUC 0.9922`, `91.8%` recall @ 1% FPR) + WebCrypto SHA-256 Proof-of-Work stop automated budget draining.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn secondary" id="btnSimHuman">Test Genuine Mobile Human</button>
+            <button class="btn danger" id="btnSimFastBot">Attack: Fast Click-Bot Farm (28/min)</button>
+            <button class="btn warn" id="btnSimStealthRing">Attack: Stealth Headless Sybil Ring</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>SponsorShield Live Telemetry &amp; ML Decision</h3>
+          <p class="subtext">Evaluated locally in &lt;1 ms using exported <code>sponsorshield_bot_clf</code> + real WebCrypto SHA-256 challenge.</p>
+          <div class="risk-metrics" style="margin-bottom:14px;">
+            <div class="metric-box">
+              <div class="m-val" id="botScoreVal">--%</div>
+              <div class="m-lbl">ML Bot Probability</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="powTimeVal">-- ms</div>
+              <div class="m-lbl">SHA-256 PoW Solve</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="botDecisionVal">READY</div>
+              <div class="m-lbl">Gate Verdict</div>
+            </div>
+          </div>
+          <div class="receipt-log" id="botTelemetryLog">Click any verification or attack simulation button to inspect 8-feature session telemetry and gate verdict.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAWPASS PET OWNER PREMIUM TOOL -->
+    <section class="tab-panel" id="tab-pawpass">
+      <div class="two-col">
+        <div class="card">
+          <h3>PawPass: Client-Side AI Photo Appeal Coach &amp; 12-Month Vet Planner</h3>
+          <p class="subtext">Premium utility pet owners gladly donate RM 12 (~$2.70) to unlock — 90% funds high-urgency shelter rescues, 10% sustains PetFinder.my.</p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <label class="btn secondary" style="display:inline-block;cursor:pointer;">
+              Upload Any Pet Photo (100% Local Canvas)
+              <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn secondary" data-preset-img="sharp">Sample: Sharp Eye-Level Portrait</button>
+            <button class="btn secondary" data-preset-img="blurry">Sample: Motion-Blurred Dim Shot</button>
+            <button class="btn secondary" data-preset-img="cluttered">Sample: Far Cluttered Frame</button>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="photoCanvas" width="380" height="250"></canvas>
+          </div>
+
+          <div class="form-grid" style="margin-top:12px;">
+            <label>Owner Pet Name
+              <input type="text" id="ownerPetName" value="Simba" />
+            </label>
+            <label>Species &amp; Age
+              <select id="ownerStage">
+                <option value="puppy">Puppy (2–12 months)</option>
+                <option value="kitten">Kitten (2–12 months)</option>
+                <option value="adult_dog" selected>Adult Dog (1–7 years)</option>
+                <option value="adult_cat">Adult Cat (1–7 years)</option>
+                <option value="senior">Senior Pet (7+ years)</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn" id="btnUnlockPawPass" style="width:100%;">Donate RM 12 to Shelter Pool &amp; Generate Full Vet Calendar</button>
+        </div>
+
+        <div class="card">
+          <h3>Real-Time Pixel CV Diagnostics &amp; Preventive Care Plan</h3>
+          <p class="subtext">Honest ML integration: because the 12 binary Pawpularity flags alone yield <code>RMSE 20.5893</code> vs Dummy <code>20.5897</code>, FurGood measures pixel Laplacian sharpness, exposure, and contrast directly on-device.</p>
+
+          <div class="risk-metrics" style="margin-bottom:14px;">
+            <div class="metric-box">
+              <div class="m-val" id="cvAppealVal">-- / 100</div>
+              <div class="m-lbl">Composite Visual Score</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="cvSharpVal">--</div>
+              <div class="m-lbl">Laplacian Sharpness</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="cvLightVal">--</div>
+              <div class="m-lbl">Exposure Balance</div>
+            </div>
+          </div>
+
+          <h4 style="margin:0 0 4px;font-size:13.5px;">Actionable Retake &amp; Profile Coaching</h4>
+          <ul class="coach-list" id="photoCoachList"></ul>
+
+          <h4 style="margin:14px 0 6px;font-size:13.5px;">12-Month Malaysia Preventive Vet &amp; Budget Schedule</h4>
+          <div class="receipt-log" id="vetPlanBox">Select or upload a photo and click "Donate RM 12" to generate a personalized Malaysian vet schedule &amp; shelter donation receipt.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UNIT ECONOMICS, WIDGET & VALIDATION -->
+    <section class="tab-panel" id="tab-economics">
+      <div class="two-col">
+        <div class="card">
+          <h3>Interactive Operating Cost vs. Funds Raised Calculator</h3>
+          <p class="subtext">Static CDN + 158 KB client-side GBM keeps monthly hosting &amp; inference at <strong>$0.056 per 1,000 MAU</strong> (vs. $15–$80/1k MAU for server LLM wrappers).</p>
+
+          <div class="form-grid">
+            <label>Monthly Active Users (MAU)
+              <input type="number" id="ecMau" min="100" max="500000" step="500" value="1000" />
+            </label>
+            <label>Micro-Care Donor Conv (%)
+              <input type="number" id="ecDonorPct" min="0.2" max="20" step="0.2" value="3.0" />
+            </label>
+            <label>Avg Micro-Donation (RM)
+              <input type="number" id="ecAvgDon" min="5" max="200" step="1" value="28" />
+            </label>
+            <label>Verified CSR Match Users (%)
+              <input type="number" id="ecMatchPct" min="0" max="60" step="1" value="16" />
+            </label>
+            <label>PawPass Owner Unlock (%)
+              <input type="number" id="ecPawPct" min="0" max="20" step="0.2" value="1.8" />
+            </label>
+          </div>
+
+          <div class="risk-metrics" style="margin-top:12px;">
+            <div class="metric-box">
+              <div class="m-val" id="ecGrossUsd">$309.21</div>
+              <div class="m-lbl">Expected Gross Raised</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="ecTechUsd">$0.056</div>
+              <div class="m-lbl">Hosting + Inference Cost</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-val" id="ecNetUsd">$303.76</div>
+              <div class="m-lbl">Net to Shelters (After Fees)</div>
+            </div>
+          </div>
+
+          <h4 style="margin:16px 0 6px;font-size:13.5px;">1-Line PetFinder.my Listing Add-On Integration</h4>
+          <p class="subtext" style="margin-bottom:6px;">Drop-in iframe or script widget requiring zero PetFinder.my backend modifications:</p>
+          <div class="code-snippet">&lt;iframe src="https://jason-xhy.github.io/petfinder-furgood/?mode=widget&amp;pet=kopi" width="100%" height="680" frameborder="0"&gt;&lt;/iframe&gt;</div>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn secondary" href="?mode=widget" target="_blank" style="text-decoration:none;">Open Live Compact Widget View (?mode=widget)</a>
+            <a class="btn secondary" href="https://github.com/jason-xhy/petfinder-furgood" target="_blank" style="text-decoration:none;">Apache-2.0 GitHub Repo</a>
+            <a class="btn secondary" href="https://www.kaggle.com/code/jason5xie/furgood-ml-fundraising-engine-validation" target="_blank" style="text-decoration:none;">Public Kaggle Notebook</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5-Fold StratifiedGroupKFold Validation Summary</h3>
+          <p class="subtext">Grouped strictly by <code>RescuerID</code> (5,595 unique rescuers across 14,993 pets) so rescuer text templates never leak across folds.</p>
+          <div class="receipt-log" id="valSummaryBox">Loading exported validation summary...</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Reproducible Validation Figures (Generated from Kaggle Starter Datasets)</h3>
+        <div class="fig-grid">
+          <img src="assets/fig1_cv_benchmarks.png" alt="5-Fold Group-CV Model Comparison and Top Feature Drivers" />
+          <img src="assets/fig2_calibration_and_slices.png" alt="Out-of-Fold Probability Calibration and Subgroup Audit" />
+          <img src="assets/fig3_unit_economics_and_bot_guard.png" alt="Unit Economics per 1,000 MAU and SponsorShield Bot Filter" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

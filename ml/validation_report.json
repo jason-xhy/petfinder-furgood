@@ -1,0 +1,280 @@
+{
+  "schema": "furgood-browser-ml-v1",
+  "dataset_summary": {
+    "adoption_profiles_n": 14993,
+    "unique_rescuers_n": 5595,
+    "prolonged_stay_gt30d_rate": 0.4973,
+    "unvaccinated_rate": 0.482,
+    "unsterilized_rate": 0.6721,
+    "zero_fee_listing_rate": 0.8446,
+    "pawpularity_records_n": 9912,
+    "pawpularity_mean": 38.04
+  },
+  "validation_metrics": {
+    "adoption_prolonged_5fold_group_cv": {
+      "Dummy Prior": {
+        "roc_auc_mean": 0.5,
+        "roc_auc_std": 0.0,
+        "pr_auc_mean": 0.4973,
+        "brier_mean": 0.25,
+        "ece_mean": 0.0002
+      },
+      "Logistic L2": {
+        "roc_auc_mean": 0.6696,
+        "roc_auc_std": 0.0193,
+        "pr_auc_mean": 0.6626,
+        "brier_mean": 0.2282,
+        "ece_mean": 0.0206
+      },
+      "Random Forest": {
+        "roc_auc_mean": 0.6829,
+        "roc_auc_std": 0.0182,
+        "pr_auc_mean": 0.6725,
+        "brier_mean": 0.2253,
+        "ece_mean": 0.0249
+      },
+      "HistGBM": {
+        "roc_auc_mean": 0.6844,
+        "roc_auc_std": 0.0196,
+        "pr_auc_mean": 0.6761,
+        "brier_mean": 0.2241,
+        "ece_mean": 0.0232
+      },
+      "Exported Browser GBM": {
+        "roc_auc_mean": 0.6902,
+        "roc_auc_std": 0.0199,
+        "pr_auc_mean": 0.6829,
+        "brier_mean": 0.2225,
+        "ece_mean": 0.0223
+      }
+    },
+    "ordinal_speed_qwk_mean": 0.239,
+    "expected_days_mae": 35.94,
+    "pawpularity_5fold_rmse": {
+      "dummy_mean": 20.5897,
+      "ridge_linear": 20.5922,
+      "exported_gbm": 20.5893
+    },
+    "sponsorshield_bot_5fold_cv": {
+      "roc_auc_mean": 0.9922,
+      "recall_at_1pct_fpr": 0.9179
+    },
+    "python_to_browser_max_abs_diff": 1e-07
+  },
+  "slice_analysis": {
+    "Dogs (n=8,132)": {
+      "n": 8132,
+      "base_rate": 0.5365,
+      "pred_mean": 0.5289,
+      "roc_auc": 0.6913,
+      "brier": 0.2213
+    },
+    "Cats (n=6,861)": {
+      "n": 6861,
+      "base_rate": 0.4508,
+      "pred_mean": 0.4583,
+      "roc_auc": 0.677,
+      "brier": 0.2242
+    },
+    "Young <=3m (n=7,952)": {
+      "n": 7952,
+      "base_rate": 0.4098,
+      "pred_mean": 0.4145,
+      "roc_auc": 0.6422,
+      "brier": 0.2268
+    },
+    "Adult/Senior >=12m (n=3,749)": {
+      "n": 3749,
+      "base_rate": 0.6076,
+      "pred_mean": 0.5992,
+      "roc_auc": 0.6969,
+      "brier": 0.2115
+    },
+    "Multi-Pet Litter Q>1 (n=3,428)": {
+      "n": 3428,
+      "base_rate": 0.5321,
+      "pred_mean": 0.5207,
+      "roc_auc": 0.6712,
+      "brier": 0.2272
+    },
+    "Zero-Photo Cold Start (n=341)": {
+      "n": 341,
+      "base_rate": 0.7243,
+      "pred_mean": 0.6819,
+      "roc_auc": 0.6206,
+      "brier": 0.1966
+    }
+  },
+  "confounding_diagnostics": {
+    "raw_all_ages_prolonged_rate_vacc_yes": 0.5619,
+    "raw_all_ages_prolonged_rate_vacc_no": 0.4334,
+    "median_age_vacc_yes_months": 7.0,
+    "median_age_vacc_no_months": 2.0,
+    "photo_0_prolonged_rate": 0.7243,
+    "photo_5plus_prolonged_rate": 0.484
+  },
+  "unit_economics": {
+    "fx_myr_per_usd": 4.45,
+    "hosting_and_inference_cost_per_1k_mau_usd": {
+      "static_cdn_github_or_cloudflare_pages_usd": 0.0,
+      "paid_cdn_overflow_bandwidth_70mb_at_0_085_per_gb_usd": 0.006,
+      "serverless_sponsor_ledger_edge_kv_1k_mau_usd": 0.05,
+      "client_side_browser_ml_inference_usd": 0.0,
+      "total_tech_cost_per_1k_mau_usd": 0.056
+    },
+    "scenarios_per_1k_mau": {
+      "conservative": {
+        "micro_care_donor_conv_pct": 1.8,
+        "avg_micro_donation_myr": 24.0,
+        "verified_sponsor_match_users_pct": 10.0,
+        "avg_sponsor_unlock_myr": 1.5,
+        "pawpass_premium_conv_pct": 1.0,
+        "pawpass_price_myr": 10.0,
+        "gross_raised_myr": 682.0,
+        "gross_raised_usd": 153.26,
+        "payment_gateway_fees_usd": 3.15,
+        "tech_hosting_inference_usd": 0.056
+      },
+      "base": {
+        "micro_care_donor_conv_pct": 3.0,
+        "avg_micro_donation_myr": 28.0,
+        "verified_sponsor_match_users_pct": 16.0,
+        "avg_sponsor_unlock_myr": 2.0,
+        "pawpass_premium_conv_pct": 1.8,
+        "pawpass_price_myr": 12.0,
+        "gross_raised_myr": 1376.0,
+        "gross_raised_usd": 309.21,
+        "payment_gateway_fees_usd": 5.39,
+        "tech_hosting_inference_usd": 0.056
+      },
+      "optimistic": {
+        "micro_care_donor_conv_pct": 4.5,
+        "avg_micro_donation_myr": 35.0,
+        "verified_sponsor_match_users_pct": 24.0,
+        "avg_sponsor_unlock_myr": 2.5,
+        "pawpass_premium_conv_pct": 2.8,
+        "pawpass_price_myr": 15.0,
+        "gross_raised_myr": 2595.0,
+        "gross_raised_usd": 583.15,
+        "payment_gateway_fees_usd": 8.2,
+        "tech_hosting_inference_usd": 0.056
+      }
+    }
+  },
+  "adopt_features": [
+    "is_dog",
+    "age_months",
+    "age_log",
+    "is_baby",
+    "is_senior",
+    "is_purebred",
+    "is_mixed_two_breeds",
+    "gender_male",
+    "gender_female",
+    "maturity_size",
+    "fur_length",
+    "vaccinated_yes",
+    "vaccinated_no",
+    "dewormed_yes",
+    "dewormed_no",
+    "sterilized_yes",
+    "sterilized_no",
+    "health_issue",
+    "care_gap_count",
+    "quantity",
+    "is_multi_litter",
+    "fee_rm",
+    "is_free",
+    "photo_amt",
+    "has_video",
+    "is_kl_selangor",
+    "has_name",
+    "desc_words",
+    "desc_chars_log",
+    "kw_urgency",
+    "kw_friendly",
+    "kw_medical",
+    "kw_bilingual"
+  ],
+  "adopt_feature_importances": {
+    "age_log": 0.1097,
+    "is_dog": 0.095,
+    "age_months": 0.0906,
+    "is_purebred": 0.0887,
+    "sterilized_no": 0.0814,
+    "photo_amt": 0.0804,
+    "is_baby": 0.0519,
+    "fur_length": 0.05,
+    "desc_chars_log": 0.0474,
+    "is_mixed_two_breeds": 0.0433,
+    "quantity": 0.0425,
+    "gender_male": 0.0322,
+    "desc_words": 0.0286,
+    "maturity_size": 0.0274,
+    "is_kl_selangor": 0.0215,
+    "care_gap_count": 0.0185,
+    "fee_rm": 0.0137,
+    "is_multi_litter": 0.0115,
+    "sterilized_yes": 0.0112,
+    "dewormed_yes": 0.0103,
+    "kw_medical": 0.0078,
+    "vaccinated_yes": 0.007,
+    "vaccinated_no": 0.0057,
+    "health_issue": 0.0054,
+    "has_name": 0.004,
+    "kw_bilingual": 0.0036,
+    "kw_friendly": 0.0035,
+    "kw_urgency": 0.0028,
+    "gender_female": 0.0026,
+    "has_video": 0.0007,
+    "dewormed_no": 0.0006,
+    "is_free": 0.0005,
+    "is_senior": 0.0
+  },
+  "paw_features": [
+    "Subject Focus",
+    "Eyes",
+    "Face",
+    "Near",
+    "Action",
+    "Accessory",
+    "Group",
+    "Collage",
+    "Human",
+    "Occlusion",
+    "Info",
+    "Blur"
+  ],
+  "paw_linear_effects": {
+    "Subject Focus": -1.087,
+    "Eyes": -2.388,
+    "Face": 2.354,
+    "Near": 0.457,
+    "Action": -0.28,
+    "Accessory": 1.19,
+    "Group": 1.206,
+    "Collage": 0.377,
+    "Human": 0.359,
+    "Occlusion": -0.064,
+    "Info": -0.693,
+    "Blur": -3.629
+  },
+  "bot_features": [
+    "actions_per_min",
+    "inter_event_cv",
+    "pointer_entropy",
+    "dwell_seconds",
+    "pow_solve_ms",
+    "ip_subnet_burst",
+    "quiz_accuracy",
+    "headless_flag"
+  ],
+  "speed_to_days": [
+    1.0,
+    4.0,
+    19.0,
+    60.0,
+    120.0
+  ],
+  "exported_bundle_kb": 158.52
+}
