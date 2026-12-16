@@ -2,6 +2,7 @@
 
 - **Competition**: [Kaggle — PetFinder.my: AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good) (`$50,000` Research Hackathon)
 - **Live Interactive Demo**: https://jason-xhy.github.io/petfinder-furgood/
+- **2-Minute Walkthrough Video**: https://youtu.be/o4rY4RArgjk
 - **Compact PetFinder.my Listing Widget**: https://jason-xhy.github.io/petfinder-furgood/?mode=widget&pet=kopi
 - **Reproducible Public Kaggle Notebook**: https://www.kaggle.com/code/jason5xie/furgood-ml-fundraising-engine-validation
 - **License**: Apache-2.0 (Software & ML Code) · CC BY 4.0 (Documentation & Figures)
