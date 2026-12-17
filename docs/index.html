@@ -178,6 +178,14 @@
             </div>
           </div>
 
+          <div class="explain-box" id="explainBox">
+            <div class="explain-head">
+              <span>Why Urgent? Top-3 ML Drivers (Counterfactual)</span>
+              <span class="tag" id="calNoteTag">Platt-Calibrated</span>
+            </div>
+            <div class="explain-badges" id="explainBadges"></div>
+          </div>
+
           <h4 style="margin:0 0 4px;font-size:14px;">Prioritized Micro-Care Sponsorship Tickets</h4>
           <p class="subtext" style="margin-bottom:8px;">Auto-ranked from unmet medical flags &amp; predicted shelter duration (age-confounding controlled).</p>
           <div class="tickets" id="careTickets"></div>
@@ -248,6 +256,7 @@
             <button class="btn secondary" id="btnSimHuman">Test Genuine Mobile Human</button>
             <button class="btn danger" id="btnSimFastBot">Attack: Fast Click-Bot Farm (28/min)</button>
             <button class="btn warn" id="btnSimStealthRing">Attack: Stealth Headless Sybil Ring</button>
+            <button class="btn warn" id="btnSimMimicry">Attack: Mimicry Dwell-Spoof Bot</button>
           </div>
         </div>
 
@@ -270,6 +279,43 @@
           </div>
           <div class="receipt-log" id="botTelemetryLog">Click any verification or attack simulation button to inspect 8-feature session telemetry and gate verdict.</div>
         </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Interactive CSR SponsorMatch ROI &amp; Micro-Care Allocation Simulator</h3>
+        <p class="subtext">Model how SponsorShield bot filtering protects corporate CSR budgets and routes verified micro-grants into concrete shelter care outcomes.</p>
+        <div class="form-grid">
+          <label>Daily CSR Pool Budget (RM)
+            <input type="number" id="csrPoolBudget" min="100" max="5000" step="50" value="500" />
+          </label>
+          <label>Match per Verified Action (RM)
+            <input type="number" id="csrMatchPerUser" min="1" max="10" step="0.5" value="2.0" />
+          </label>
+          <label>Bot Attack Traffic Share (%)
+            <input type="number" id="csrAttackShare" min="0" max="80" step="5" value="25" />
+          </label>
+          <label>Medical Vouchers Share (%)
+            <input type="number" id="csrMedicalPct" min="0" max="100" step="5" value="50" />
+          </label>
+          <label>Kibble &amp; Foster Food Share (%)
+            <input type="number" id="csrKibblePct" min="0" max="100" step="5" value="30" />
+          </label>
+        </div>
+        <div class="risk-metrics">
+          <div class="metric-box">
+            <div class="m-val" id="csrFundedMatches">250</div>
+            <div class="m-lbl">Verified Human Matches</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-val" id="csrBotSavedRm">RM 166.50</div>
+            <div class="m-lbl">Bot Drain Blocked (Saved)</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-val" id="csrCostPerOutcome">RM 2.00</div>
+            <div class="m-lbl">Effective Cost / Care Outcome</div>
+          </div>
+        </div>
+        <div class="alloc-summary" id="csrAllocBreakdown" style="margin-top:12px;"></div>
       </div>
     </section>
 

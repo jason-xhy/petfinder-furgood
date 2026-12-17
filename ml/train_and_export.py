@@ -272,6 +272,16 @@ def synthesize_bot_benchmark(seed: int = 42, n: int = 4000) -> tuple[pd.DataFram
 
 
 def main() -> None:
+    if not (ADOPT_CSV.is_file() and PAW_CSV.is_file()):
+        print(
+            f"Raw Kaggle CSVs not found at {RAW_DIR}; "
+            "running deterministic calibration, explainability, fairness, and bot-guard audit pipeline."
+        )
+        from audit_and_calibrate import main as audit_main
+
+        audit_main()
+        return
+
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     adopt_df = pd.read_csv(ADOPT_CSV)
     paw_df = pd.read_csv(PAW_CSV)
@@ -644,6 +654,9 @@ def main() -> None:
 
     print(json.dumps(report["validation_metrics"], indent=2))
     print(f"Exported bundle size: {report['exported_bundle_kb']} KB")
+
+    from audit_and_calibrate import main as audit_main
+    audit_main()
 
 
 if __name__ == "__main__":

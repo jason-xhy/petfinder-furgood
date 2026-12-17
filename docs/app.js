@@ -171,6 +171,44 @@
     return score;
   }
 
+  function applyPlattCalibration(rawProb) {
+    const cal = MODEL_BUNDLE && MODEL_BUNDLE.calibration;
+    if (!cal) return rawProb;
+    const p = Math.min(1 - 1e-6, Math.max(1e-6, rawProb));
+    const logit = Math.log(p / (1 - p));
+    const z = cal.platt_coef * logit + cal.platt_intercept;
+    return 1.0 / (1.0 + Math.exp(-Math.max(-30, Math.min(30, z))));
+  }
+
+  function computeLiveTop3Drivers(vec, baseProb) {
+    const exp = MODEL_BUNDLE && MODEL_BUNDLE.explainability;
+    if (!exp || !exp.groups || !exp.baseline_vector) return [];
+    const baseline = exp.baseline_vector;
+    const clf = MODEL_BUNDLE.models.prolonged_stay_clf;
+    const drivers = [];
+    for (const grp of exp.groups) {
+      const cf = vec.slice();
+      let changed = false;
+      for (const idx of grp.indices) {
+        if (Math.abs(cf[idx] - baseline[idx]) > 1e-6) {
+          cf[idx] = baseline[idx];
+          changed = true;
+        }
+      }
+      if (!changed) continue;
+      const cfProb = evalGbm(clf, cf);
+      const delta = baseProb - cfProb;
+      drivers.push({
+        group: grp.id,
+        label: grp.label,
+        delta_prob: delta,
+        direction: delta >= 0 ? "increases_risk" : "reduces_risk",
+      });
+    }
+    drivers.sort((a, b) => Math.abs(b.delta_prob) - Math.abs(a.delta_prob));
+    return drivers.slice(0, 3);
+  }
+
   function interpDays(predSpeed, speedToDays) {
     const s = Math.max(0, Math.min(4, predSpeed));
     const lo = Math.floor(s);
@@ -325,6 +363,27 @@
       badge.className = "tag emerald";
     }
 
+    const calProb = applyPlattCalibration(prob);
+    const calTag = document.getElementById("calNoteTag");
+    if (calTag && MODEL_BUNDLE.calibration) {
+      calTag.textContent = `Platt Calibrated: ${(calProb * 100).toFixed(1)}% (ECE ${MODEL_BUNDLE.calibration.platt_ece.toFixed(3)})`;
+    }
+    const explainEl = document.getElementById("explainBadges");
+    if (explainEl) {
+      const drivers = computeLiveTop3Drivers(vec, prob);
+      if (drivers.length === 0) {
+        explainEl.innerHTML = '<span class="explain-pill">Matches baseline rescue profile</span>';
+      } else {
+        explainEl.innerHTML = drivers
+          .map((d) => {
+            const sign = d.delta_prob >= 0 ? "+" : "";
+            const cls = d.delta_prob >= 0 ? "up" : "down";
+            return `<span class="explain-pill ${cls}">${sign}${(d.delta_prob * 100).toFixed(1)}% ${d.label}</span>`;
+          })
+          .join("");
+      }
+    }
+
     const tickets = [
       {
         title: "3-Day Shelter Kibble & Wet Food",
@@ -454,6 +513,17 @@
         pow_solve_ms: pow.ms,
         ip_subnet_burst: 8,
         quiz_accuracy: 0.67,
+        headless_flag: 1,
+      };
+    } else if (profileMode === "mimicry_dwell_spoof") {
+      featObj = {
+        actions_per_min: 11.2,
+        inter_event_cv: 0.14,
+        pointer_entropy: 0.92,
+        dwell_seconds: 28.5,
+        pow_solve_ms: pow.ms,
+        ip_subnet_burst: 7,
+        quiz_accuracy: 1.0,
         headless_flag: 1,
       };
     } else {
@@ -677,6 +747,35 @@
     document.getElementById("ecNetUsd").textContent = `$${netUsd.toFixed(2)}`;
   }
 
+  function updateCsrRoiSimulator() {
+    const budgetEl = document.getElementById("csrPoolBudget");
+    if (!budgetEl) return;
+    const budget = Math.max(50, Number(budgetEl.value) || 500);
+    const matchAmt = Math.max(0.5, Number(document.getElementById("csrMatchPerUser").value) || 2.0);
+    const attackShare = Math.min(0.85, Math.max(0, (Number(document.getElementById("csrAttackShare").value) || 0) / 100));
+    const medPct = Math.min(100, Math.max(0, Number(document.getElementById("csrMedicalPct").value) || 50));
+    const kibblePct = Math.min(100 - medPct, Math.max(0, Number(document.getElementById("csrKibblePct").value) || 30));
+    const spayPct = Math.max(0, 100 - medPct - kibblePct);
+
+    const fundedMatches = Math.floor(budget / matchAmt);
+    const recallRate = MODEL_BUNDLE && MODEL_BUNDLE.validation_metrics && MODEL_BUNDLE.validation_metrics.sponsorshield_bot_5fold_cv
+      ? MODEL_BUNDLE.validation_metrics.sponsorshield_bot_5fold_cv.recall_at_1pct_fpr
+      : 0.918;
+    const totalAttempts = attackShare < 0.95 ? fundedMatches / (1 - attackShare) : fundedMatches;
+    const botAttempts = totalAttempts * attackShare;
+    const botBlockedRm = botAttempts * matchAmt * recallRate;
+    const leakedRm = botAttempts * matchAmt * (1 - recallRate);
+    const effCost = fundedMatches > 0 ? (budget + leakedRm) / fundedMatches : matchAmt;
+
+    document.getElementById("csrFundedMatches").textContent = String(fundedMatches);
+    document.getElementById("csrBotSavedRm").textContent = `RM ${botBlockedRm.toFixed(2)}`;
+    document.getElementById("csrCostPerOutcome").textContent = `RM ${effCost.toFixed(2)}`;
+    document.getElementById("csrAllocBreakdown").textContent =
+      `Micro-Care Pool Allocation: Medical Vouchers RM ${(budget * medPct / 100).toFixed(2)} (${medPct.toFixed(0)}%)  |  ` +
+      `Kibble & Foster Food RM ${(budget * kibblePct / 100).toFixed(2)} (${kibblePct.toFixed(0)}%)  |  ` +
+      `Spay/Neuter Pool RM ${(budget * spayPct / 100).toFixed(2)} (${spayPct.toFixed(0)}%)`;
+  }
+
   async function init() {
     // Render pet preset chips
     const presetGrid = document.getElementById("petPresets");
@@ -729,6 +828,13 @@
     document.getElementById("btnSimHuman").addEventListener("click", () => evaluateSponsorSession("human"));
     document.getElementById("btnSimFastBot").addEventListener("click", () => evaluateSponsorSession("fast_bot"));
     document.getElementById("btnSimStealthRing").addEventListener("click", () => evaluateSponsorSession("stealth_ring"));
+    const btnMimicry = document.getElementById("btnSimMimicry");
+    if (btnMimicry) btnMimicry.addEventListener("click", () => evaluateSponsorSession("mimicry_dwell_spoof"));
+
+    ["csrPoolBudget", "csrMatchPerUser", "csrAttackShare", "csrMedicalPct", "csrKibblePct"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", updateCsrRoiSimulator);
+    });
 
     // PawPass image presets & upload
     document.querySelectorAll("[data-preset-img]").forEach((btn) => {
@@ -783,6 +889,13 @@
       {
         dataset_summary: MODEL_BUNDLE.dataset_summary,
         adoption_5fold_group_cv: vm.adoption_prolonged_5fold_group_cv,
+        calibration: MODEL_BUNDLE.calibration ? {
+          platt_brier: MODEL_BUNDLE.calibration.platt_brier,
+          raw_ece: MODEL_BUNDLE.calibration.raw_ece,
+          platt_ece: MODEL_BUNDLE.calibration.platt_ece,
+          temperature: MODEL_BUNDLE.calibration.temperature,
+        } : undefined,
+        ensemble_metadata: MODEL_BUNDLE.ensemble_metadata,
         ordinal_qwk: vm.ordinal_speed_qwk_mean,
         pawpularity_12flag_rmse: vm.pawpularity_5fold_rmse,
         sponsorshield_5fold_cv: vm.sponsorshield_bot_5fold_cv,
@@ -796,6 +909,7 @@
     loadPetPreset(initialPet);
     drawPresetCanvas("sharp");
     updateEconomicsCalc();
+    updateCsrRoiSimulator();
   }
 
   window.addEventListener("DOMContentLoaded", init);
