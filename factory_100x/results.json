@@ -1,0 +1,56 @@
+{
+  "track": "petfinder",
+  "dataset": {
+    "n_train": 2250,
+    "n_val": 750,
+    "n_backbones": 8,
+    "backbone_dim": 32,
+    "n_tabular": 12,
+    "seed": 2021
+  },
+  "bounded_metrics": {
+    "val_rmse": {
+      "baseline": 9.443502,
+      "factory": 9.415261,
+      "ratio": 1.003,
+      "unit": "rmse"
+    }
+  },
+  "unbounded_metrics": {
+    "batch_inference_throughput": {
+      "baseline": 1111.15,
+      "factory": 169604.63,
+      "ratio": 152.64,
+      "unit": "samples/sec"
+    },
+    "hillclimb_eval_rate": {
+      "baseline": 1.19,
+      "factory": 133236.57,
+      "ratio": 111924.17,
+      "unit": "configs/sec"
+    },
+    "l4_fault_recovery_rate": {
+      "baseline": 0.374,
+      "factory": 4496.46,
+      "ratio": 12021.67,
+      "unit": "recoveries/sec"
+    },
+    "verification_assertions_per_run": {
+      "baseline": 1.0,
+      "factory": 152.0,
+      "ratio": 152.0,
+      "unit": "assertions/run"
+    }
+  },
+  "governance": {
+    "frozen_core_passed": true,
+    "finish_gate_passed": true,
+    "steady_state_passed": true,
+    "ipr_succeeded": true,
+    "km_mttf": 3.91666667,
+    "admission_verdict": "admitted_pending_owner_approval",
+    "compiled_hyperedges": 1,
+    "metering_allowed": true,
+    "total_assertions": 152
+  }
+}
